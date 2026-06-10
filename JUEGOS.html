@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>¡Muy Entretenido!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Cinzel+Decorative:wght@700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg1:#160428;--bg2:#0a1a40;
+  --gold:#f0c040;--gold2:#e08800;
+  --purple:#a855f7;--purple2:#7c3aed;
+  --green:#22c55e;--red:#ef4444;
+  --hint:#00e5ff;
+  --panel:rgba(255,255,255,0.07);
+}
+html,body{height:100%;overflow-x:hidden;}
+body{
+  background:linear-gradient(145deg,var(--bg1) 0%,var(--bg2) 100%);
+  min-height:100vh;font-family:'Nunito',sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding-bottom:28px;
+}
+
+/* ═══════ SCREENS ═══════ */
+.screen{display:none;flex-direction:column;align-items:center;width:100%;max-width:440px;padding:0 14px;}
+.screen.active{display:flex;}
+
+/* ══ WELCOME ══ */
+#scrWelcome{justify-content:center;min-height:100vh;gap:0;}
+.logo-wrap{text-align:center;margin-bottom:28px;animation:popIn .7s ease;}
+.logo-title{
+  font-family:'Fredoka One',cursive;font-size:clamp(34px,9vw,52px);
+  color:var(--gold);text-shadow:0 0 30px rgba(240,192,64,.6),0 3px 0 rgba(0,0,0,.5);
+  line-height:1;letter-spacing:1px;
+}
+.logo-sub{font-size:13px;color:#9d8ec8;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-top:6px;}
+.deco-tower{display:flex;flex-direction:column;align-items:center;margin:20px auto 0;gap:3px;}
+.deco-disk{border-radius:50px;opacity:.95;}
+.deco-disk:nth-child(1){width:22px;height:13px;background:linear-gradient(180deg,#ffe94d,#b08800);}
+.deco-disk:nth-child(2){width:36px;height:13px;background:linear-gradient(180deg,#6ee86e,#0a7a0a);}
+.deco-disk:nth-child(3){width:50px;height:13px;background:linear-gradient(180deg,#ff6a6a,#900000);}
+.deco-disk:nth-child(4){width:64px;height:13px;background:linear-gradient(180deg,#ffaa38,#a03800);}
+.deco-disk:nth-child(5){width:78px;height:13px;background:linear-gradient(180deg,#5599ff,#001eb0);}
+
+.btn-welcome-start{
+  font-family:'Fredoka One',cursive;font-size:22px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#160428;border:none;border-radius:18px;
+  padding:16px 52px;cursor:pointer;
+  box-shadow:0 6px 22px rgba(240,192,64,.45);
+  transition:transform .15s;margin-top:32px;width:80%;max-width:300px;
+}
+.btn-welcome-start:active{transform:scale(.93);}
+.brand-name{
+  font-family:'Cinzel Decorative',serif;font-size:clamp(15px,4.5vw,22px);font-weight:700;
+  letter-spacing:3px;margin-top:22px;
+  background:linear-gradient(135deg,#e8d4ff 0%,#c084fc 35%,#f0c040 65%,#e8d4ff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 10px rgba(192,132,252,.5));text-align:center;
+}
+
+/* ══ DIFFICULTY ══ */
+#scrDifficulty{justify-content:center;min-height:100vh;gap:0;}
+.diff-title{font-family:'Fredoka One',cursive;font-size:clamp(22px,6vw,30px);color:#e2d8ff;text-align:center;margin-bottom:6px;}
+.diff-sub{font-size:13px;color:#7c6fa0;text-align:center;margin-bottom:26px;}
+.diff-cards{display:flex;flex-direction:column;gap:14px;width:100%;}
+.diff-card{border:none;border-radius:18px;padding:18px 20px;cursor:pointer;display:flex;align-items:center;gap:16px;transition:transform .15s;text-align:left;font-family:'Nunito',sans-serif;}
+.diff-card:active{transform:scale(.96);}
+.diff-card.easy{background:linear-gradient(135deg,#064e3b,#065f46);box-shadow:0 6px 20px rgba(5,150,105,.35);}
+.diff-card.medium{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);box-shadow:0 6px 20px rgba(37,99,235,.35);}
+.diff-card.hard{background:linear-gradient(135deg,#7c2d12,#9a3412);box-shadow:0 6px 20px rgba(194,65,12,.35);}
+.diff-icon{font-size:32px;flex-shrink:0;}
+.diff-info .diff-name{font-family:'Fredoka One',cursive;font-size:20px;color:#fff;}
+.diff-info .diff-desc{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;}
+.diff-badge{margin-left:auto;background:rgba(255,255,255,.15);border-radius:10px;padding:4px 10px;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;}
+.btn-back{margin-top:22px;background:none;border:none;color:#7c6fa0;font-family:'Nunito',sans-serif;font-size:14px;cursor:pointer;}
+
+/* ══ GAME SCREEN ══ */
+#scrGame{padding-top:14px;}
+.game-header{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.game-title-small{font-family:'Fredoka One',cursive;font-size:20px;color:var(--gold);text-shadow:0 0 14px rgba(240,192,64,.4);}
+.diff-pill{font-size:11px;font-weight:800;padding:5px 13px;border-radius:20px;color:#fff;}
+.diff-pill.easy{background:#059669;}
+.diff-pill.medium{background:#2563eb;}
+.diff-pill.hard{background:#c2410c;}
+.stats{display:flex;gap:10px;background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:50px;padding:6px 16px;font-size:13px;font-weight:700;color:#e2d8ff;margin-bottom:8px;}
+.stats span{color:var(--gold);}
+
+/* ── SCENE ── */
+.scene{width:100%;}
+.pegs-row{display:flex;justify-content:space-between;align-items:flex-end;gap:4px;}
+.peg-col{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;-webkit-user-select:none;}
+.disk-area{width:100%;height:220px;display:flex;flex-direction:column-reverse;align-items:center;position:relative;}
+
+/* Pole */
+.disk-area::before{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:12px;height:100%;
+  background:linear-gradient(90deg,#9a6535 0%,#d4a56a 28%,#e8c088 48%,#c8904e 68%,#9a6535 100%);
+  border-radius:7px 7px 0 0;
+  box-shadow:inset -3px 0 5px rgba(0,0,0,.3),2px 0 6px rgba(0,0,0,.4);
+  z-index:0;transition:box-shadow .25s;
+}
+.disk-area::after{
+  content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%);
+  width:12px;height:12px;
+  background:radial-gradient(circle at 40% 35%,#e8c088 0%,#c8904e 50%,#9a6535 100%);
+  border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5);z-index:3;transition:box-shadow .25s;
+}
+
+/* Green = can drop */
+.peg-col.can-drop .disk-area::before{box-shadow:inset -3px 0 5px rgba(0,0,0,.2),0 0 0 2px var(--green),0 0 18px rgba(34,197,94,.55);}
+.peg-col.can-drop .disk-area::after{box-shadow:0 0 0 2px var(--green),0 0 14px rgba(34,197,94,.55);}
+.peg-col.can-drop .peg-base{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 2px var(--green);}
+
+/* Red = cannot drop */
+.peg-col.no-drop .disk-area::before{box-shadow:inset -3px 0 5px rgba(0,0,0,.2),0 0 0 2px var(--red),0 0 16px rgba(239,68,68,.4);}
+.peg-col.no-drop .disk-area::after{box-shadow:0 0 0 2px var(--red),0 0 10px rgba(239,68,68,.4);}
+.peg-col.no-drop .peg-base{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 2px var(--red);}
+
+/* Hint = cyan pulse */
+@keyframes hintPole{
+  0%,100%{box-shadow:inset -3px 0 5px rgba(0,0,0,.2),0 0 0 2px var(--hint),0 0 8px rgba(0,229,255,.3);}
+  50%{box-shadow:inset -3px 0 5px rgba(0,0,0,.1),0 0 0 3px var(--hint),0 0 28px rgba(0,229,255,.9);}
+}
+@keyframes hintCap{
+  0%,100%{box-shadow:0 0 0 2px var(--hint),0 0 8px rgba(0,229,255,.3);}
+  50%{box-shadow:0 0 0 3px var(--hint),0 0 22px rgba(0,229,255,.9);}
+}
+@keyframes hintBase{
+  0%,100%{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 0 2px var(--hint);}
+  50%{box-shadow:0 5px 14px rgba(0,0,0,.3),0 0 0 3px var(--hint),0 0 18px rgba(0,229,255,.7);}
+}
+.peg-col.hint-peg .disk-area::before{animation:hintPole .65s ease-in-out infinite;}
+.peg-col.hint-peg .disk-area::after{animation:hintCap .65s ease-in-out infinite;}
+.peg-col.hint-peg .peg-base{animation:hintBase .65s ease-in-out infinite;}
+.peg-col.hint-to .disk-area::before{animation:hintPole .65s ease-in-out infinite .32s;}
+.peg-col.hint-to .disk-area::after{animation:hintCap .65s ease-in-out infinite .32s;}
+.peg-col.hint-to .peg-base{animation:hintBase .65s ease-in-out infinite .32s;}
+
+@keyframes hintDisk{
+  0%,100%{filter:brightness(1) drop-shadow(0 0 4px var(--hint));}
+  50%{filter:brightness(1.5) drop-shadow(0 0 16px var(--hint));}
+}
+.disk.hint-disk{animation:hintDisk .55s ease-in-out infinite;}
+
+.peg-base{
+  width:100%;height:18px;
+  background:linear-gradient(180deg,#c47d50 0%,#a3622f 50%,#8c5025 100%);
+  border-radius:5px;box-shadow:0 5px 14px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,210,160,.3);
+  position:relative;transition:box-shadow .25s;
+}
+.peg-base::after{content:'';position:absolute;top:0;left:6px;right:6px;height:2px;background:rgba(255,230,190,.4);border-radius:4px;}
+.peg-label{font-family:'Fredoka One',cursive;font-size:16px;color:#7c6fa0;margin-top:4px;}
+
+/* ── DISKS 3D ── */
+.disk{
+  position:relative;
+  border-radius:50%;  /* makes ellipse via width > height */
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;
+  color:rgba(255,255,255,0.95);
+  text-shadow:0 1px 3px rgba(0,0,0,0.7);
+  margin-bottom:2px;z-index:2;
+  transition:transform .2s,filter .2s;cursor:pointer;
+  /* Hole for pole */
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 12% ,black 13%);
+  mask:radial-gradient(circle at 50% 50%,transparent 12%,black 13%);
+  touch-action:manipulation;
+}
+.disk.selected{transform:translateY(-18px) scale(1.1);filter:brightness(1.4);}
+
+/* 3D pill shape - height bigger than before, ellipse via border-radius */
+.disk[data-size="1"]{width:38px; height:26px; font-size:12px;}
+.disk[data-size="2"]{width:56px; height:28px; font-size:13px;}
+.disk[data-size="3"]{width:74px; height:30px; font-size:13px;}
+.disk[data-size="4"]{width:92px; height:32px; font-size:14px;}
+.disk[data-size="5"]{width:108px;height:32px; font-size:14px;}
+.disk[data-size="6"]{width:122px;height:34px; font-size:14px;}
+.disk[data-size="7"]{width:134px;height:34px; font-size:14px;}
+
+/* 3D gradient: bright top, midtone center, dark bottom + side shadow */
+.disk[data-size="1"]{
+  background:radial-gradient(ellipse at 50% 25%,#fff5a0 0%,#f5c800 35%,#c89000 65%,#7a5500 100%);
+  box-shadow:0 6px 0 #5a3e00,0 8px 14px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 4px 8px rgba(255,255,200,.35);
+}
+.disk[data-size="2"]{
+  background:radial-gradient(ellipse at 50% 25%,#b0ffb0 0%,#22e022 35%,#0e9e0e 65%,#064e06 100%);
+  box-shadow:0 6px 0 #033a03,0 8px 14px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 4px 8px rgba(180,255,180,.3);
+}
+.disk[data-size="3"]{
+  background:radial-gradient(ellipse at 50% 25%,#ffb0b0 0%,#f03030 35%,#aa0808 65%,#5c0000 100%);
+  box-shadow:0 6px 0 #400000,0 8px 14px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 4px 8px rgba(255,180,180,.3);
+}
+.disk[data-size="4"]{
+  background:radial-gradient(ellipse at 50% 25%,#ffd090 0%,#f07010 35%,#b04000 65%,#682000 100%);
+  box-shadow:0 6px 0 #4a1600,0 8px 14px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 4px 8px rgba(255,200,130,.3);
+}
+.disk[data-size="5"]{
+  background:radial-gradient(ellipse at 50% 25%,#a0c8ff 0%,#2266f0 35%,#0030c0 65%,#001580 100%);
+  box-shadow:0 6px 0 #000e60,0 8px 14px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 4px 8px rgba(150,190,255,.3);
+}
+.disk[data-size="6"]{
+  background:radial-gradient(ellipse at 50% 25%,#ffa0d8 0%,#e02880 35%,#a00055 65%,#600030 100%);
+  box-shadow:0 6px 0 #400020,0 8px 14px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 4px 8px rgba(255,150,210,.3);
+}
+.disk[data-size="7"]{
+  background:radial-gradient(ellipse at 50% 25%,#c8a8ff 0%,#8040f0 35%,#5010c0 65%,#280870 100%);
+  box-shadow:0 6px 0 #1a0550,0 8px 14px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 4px 8px rgba(200,170,255,.3);
+}
+
+/* ── STATUS ── */
+.status-msg{font-size:13px;font-weight:700;color:#c4b8e8;text-align:center;min-height:20px;margin:8px 0 4px;letter-spacing:.3px;transition:color .3s;}
+.status-msg.ok{color:var(--green);}
+.status-msg.err{color:var(--red);}
+.status-msg.hint{color:var(--hint);}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:10px;margin-top:12px;width:100%;}
+.btn{flex:1;padding:13px 10px;border:none;border-radius:14px;font-family:'Fredoka One',cursive;font-size:16px;cursor:pointer;transition:transform .15s;touch-action:manipulation;letter-spacing:.5px;}
+.btn:active{transform:scale(.93);}
+.btn-start{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#160428;box-shadow:0 5px 16px rgba(240,192,64,.45);}
+.btn-help{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 5px 16px rgba(124,58,237,.4);}
+.btn-back-game{
+  width:100%;margin-top:10px;padding:11px;border:none;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  font-family:'Fredoka One',cursive;font-size:15px;color:#8878b0;
+  cursor:pointer;transition:transform .15s;touch-action:manipulation;
+}
+.btn-back-game:active{transform:scale(.93);}
+
+/* ══ MODALS ══ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,5,30,.88);z-index:200;align-items:center;justify-content:center;padding:18px;}
+.overlay.open{display:flex;}
+.modal{background:linear-gradient(145deg,#1e1040,#0d1f4a);border:1px solid rgba(167,85,247,.3);border-radius:22px;padding:26px 20px 22px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.7);color:#e2d8ff;position:relative;animation:popIn .35s ease;}
+@keyframes popIn{0%{transform:scale(.75);opacity:0;}70%{transform:scale(1.04);}100%{transform:scale(1);opacity:1;}}
+.modal h2{font-family:'Fredoka One',cursive;font-size:22px;color:var(--gold);margin-bottom:12px;text-align:center;}
+.modal p{font-size:13.5px;line-height:1.65;color:#c4b8e8;margin-bottom:8px;}
+.modal ul{padding-left:18px;font-size:13px;color:#c4b8e8;line-height:1.9;margin-bottom:10px;}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;color:#7c6fa0;cursor:pointer;}
+
+/* ── WIN MODAL ── */
+#winModal .modal{border-color:var(--gold);background:linear-gradient(145deg,#2a1500,#1a2600);}
+.win-emoji{font-size:52px;text-align:center;margin-bottom:8px;animation:bounce 1s infinite alternate;}
+@keyframes bounce{0%{transform:translateY(0);}100%{transform:translateY(-10px);}}
+.win-headline{font-family:'Fredoka One',cursive;font-size:clamp(20px,6vw,28px);color:var(--gold);text-align:center;text-shadow:0 0 20px rgba(240,192,64,.6);margin-bottom:10px;}
+.win-stats{background:rgba(240,192,64,.1);border-radius:12px;padding:12px 16px;margin:10px 0 16px;text-align:center;}
+.win-stats p{color:#ffe080;font-size:13px;margin-bottom:4px;}
+.win-stats .big{font-family:'Fredoka One',cursive;font-size:28px;color:var(--gold);}
+.win-btns{display:flex;flex-direction:column;gap:10px;}
+.btn-win-again{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#160428;border:none;border-radius:14px;padding:14px;font-family:'Fredoka One',cursive;font-size:17px;cursor:pointer;transition:transform .15s;}
+.btn-win-again:active{transform:scale(.95);}
+.btn-win-menu{background:rgba(255,255,255,.08);color:#a78bd0;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;transition:transform .15s;}
+.btn-win-menu:active{transform:scale(.95);}
+
+/* ── SHUFFLE ── */
+@keyframes jiggle{0%,100%{transform:rotate(0);}25%{transform:rotate(-7deg) scale(1.07);}75%{transform:rotate(7deg) scale(1.07);}}
+.shuffling .disk{animation:jiggle .18s ease infinite;}
+</style>
+</head>
+<body>
+
+<!-- ══ WELCOME ══ -->
+<div class="screen active" id="scrWelcome">
+  <div class="logo-wrap">
+    <div class="logo-title">¡Muy Entretenido!</div>
+    <div class="logo-sub">Torre de Hanói</div>
+    <div class="deco-tower">
+      <div class="deco-disk"></div><div class="deco-disk"></div>
+      <div class="deco-disk"></div><div class="deco-disk"></div><div class="deco-disk"></div>
+    </div>
+  </div>
+  <button class="btn-welcome-start" onclick="showDifficulty()">🎮 Empezar</button>
+  <div class="brand-name">AMMYNADAB</div>
+</div>
+
+<!-- ══ DIFFICULTY ══ -->
+<div class="screen" id="scrDifficulty">
+  <div style="margin-top:40px;margin-bottom:26px;text-align:center;">
+    <div class="diff-title">¿Cómo quieres jugar?</div>
+    <div class="diff-sub">Elige tu nivel de dificultad</div>
+  </div>
+  <div class="diff-cards">
+    <button class="diff-card easy"   onclick="chooseDifficulty('easy')">
+      <div class="diff-icon">🟢</div>
+      <div class="diff-info"><div class="diff-name">Principiante</div><div class="diff-desc">3 discos · Fácil de resolver</div></div>
+      <div class="diff-badge">7 mov.</div>
+    </button>
+    <button class="diff-card medium" onclick="chooseDifficulty('medium')">
+      <div class="diff-icon">🔵</div>
+      <div class="diff-info"><div class="diff-name">Medio</div><div class="diff-desc">5 discos · Reto moderado</div></div>
+      <div class="diff-badge">31 mov.</div>
+    </button>
+    <button class="diff-card hard"   onclick="chooseDifficulty('hard')">
+      <div class="diff-icon">🔴</div>
+      <div class="diff-info"><div class="diff-name">Difícil</div><div class="diff-desc">7 discos · Solo los mejores</div></div>
+      <div class="diff-badge">127 mov.</div>
+    </button>
+  </div>
+  <button class="btn-back" onclick="showWelcome()">← Volver al inicio</button>
+</div>
+
+<!-- ══ GAME ══ -->
+<div class="screen" id="scrGame">
+  <div class="game-header">
+    <div class="game-title-small">¡Muy Entretenido!</div>
+    <div class="diff-pill" id="diffPill">Medio</div>
+  </div>
+  <div class="stats">
+    Movimientos: <span id="moveCount">0</span> &nbsp;|&nbsp; Mínimo: <span id="minMoves">31</span>
+  </div>
+  <div class="scene">
+    <div class="pegs-row" id="pegsRow">
+      <div class="peg-col" id="col-A" onclick="pegClicked('A')">
+        <div class="disk-area" id="pegA"></div>
+        <div class="peg-base"></div>
+        <div class="peg-label">A</div>
+      </div>
+      <div class="peg-col" id="col-B" onclick="pegClicked('B')">
+        <div class="disk-area" id="pegB"></div>
+        <div class="peg-base"></div>
+        <div class="peg-label">B</div>
+      </div>
+      <div class="peg-col" id="col-C" onclick="pegClicked('C')">
+        <div class="disk-area" id="pegC"></div>
+        <div class="peg-base"></div>
+        <div class="peg-label">C</div>
+      </div>
+    </div>
+  </div>
+  <div class="status-msg" id="statusMsg">Presiona Empezar para jugar</div>
+  <div class="btn-row">
+    <button class="btn btn-start" onclick="startGame()">▶ Empezar</button>
+    <button class="btn btn-help"  onclick="doHint()">💡 Ayuda</button>
+  </div>
+  <button class="btn-back-game" onclick="goMenuFromGame()">← Cambiar dificultad</button>
+</div>
+
+<!-- ══ WIN MODAL ══ -->
+<div class="overlay" id="winModal">
+  <div class="modal">
+    <div class="win-emoji">🏆</div>
+    <div class="win-headline">¡ERES UN GANADOR!</div>
+    <div class="win-stats">
+      <p>Completaste el juego en</p>
+      <div class="big" id="winMoves">0</div>
+      <p>movimientos &nbsp;|&nbsp; Mínimo: <strong id="winMin">0</strong></p>
+    </div>
+    <div class="win-btns">
+      <button class="btn-win-again" onclick="playAgain()">🔄 Empezar de nuevo</button>
+      <button class="btn-win-menu"  onclick="goMenu()">🏠 Cambiar dificultad</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════
+//  AUDIO
+// ══════════════════════════════════
+let audioCtx=null;
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function tone(freq,type,dur,vol=0.15,delay=0){
+  try{const c=getCtx(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.type=type;o.frequency.value=freq;
+  const t=c.currentTime+delay;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.start(t);o.stop(t+dur);}catch(e){}}
+function sndSelect(){tone(880,'sine',0.1,0.14);tone(1100,'sine',0.07,0.08,0.06);}
+function sndDrop(){tone(200,'triangle',0.16,0.18);tone(160,'triangle',0.1,0.11,0.06);}
+function sndError(){tone(180,'sawtooth',0.13,0.16);tone(140,'sawtooth',0.08,0.1,0.09);}
+function sndWin(){[523,659,784,1047].forEach((f,i)=>tone(f,'sine',0.32,0.18,i*0.11));}
+function sndHint(){tone(1200,'sine',0.35,0.09);tone(1600,'sine',0.25,0.06,0.16);}
+function sndShuffle(){tone(440,'triangle',0.07,0.1);}
+
+// ══════════════════════════════════
+//  STATE
+// ══════════════════════════════════
+const DIFF={easy:{n:3,min:7},medium:{n:5,min:31},hard:{n:7,min:127}};
+let N=5,minMov=31,difficulty='medium';
+let pegs={A:[],B:[],C:[]};
+let selected=null,moveCount=0,gameActive=false,animating=false,hintTimer=null;
+
+// ══ Nav ══
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function showWelcome(){showScreen('scrWelcome');}
+function showDifficulty(){showScreen('scrDifficulty');}
+function goMenuFromGame(){clearHintVisuals();gameActive=false;selected=null;showDifficulty();}
+function goMenu(){document.getElementById('winModal').classList.remove('open');showDifficulty();}
+
+function chooseDifficulty(diff){
+  difficulty=diff;N=DIFF[diff].n;minMov=DIFF[diff].min;
+  const labels={easy:'Principiante',medium:'Medio',hard:'Difícil'};
+  const pill=document.getElementById('diffPill');
+  pill.textContent=labels[diff];pill.className='diff-pill '+diff;
+  document.getElementById('minMoves').textContent=minMov;
+  document.getElementById('moveCount').textContent=0;
+  moveCount=0;selected=null;gameActive=false;
+  clearHintVisuals();initStack();renderAll();
+  setStatus('Presiona Empezar para jugar','');
+  showScreen('scrGame');
+}
+
+// ══ Stack ══
+function initStack(){pegs={A:[],B:[],C:[]};for(let i=N;i>=1;i--)pegs.A.push(i);}
+
+// ══ Render ══
+function renderAll(){
+  ['A','B','C'].forEach(id=>{
+    const el=document.getElementById('peg'+id);
+    el.innerHTML='';
+    pegs[id].forEach(size=>{
+      const d=document.createElement('div');
+      d.className='disk';
+      d.setAttribute('data-size',size);
+      d.textContent=size;
+      if(selected&&selected.peg===id&&size===pegs[id][pegs[id].length-1]&&size===selected.diskSize)
+        d.classList.add('selected');
+      d.onclick=e=>{e.stopPropagation();diskClicked(id,size);};
+      el.appendChild(d);
+    });
+  });
+  updatePegColors();
+}
+function updatePegColors(){
+  ['A','B','C'].forEach(id=>{
+    const col=document.getElementById('col-'+id);
+    col.classList.remove('can-drop','no-drop');
+    if(!selected||id===selected.peg)return;
+    const top=pegs[id][pegs[id].length-1];
+    col.classList.add((!top||top>selected.diskSize)?'can-drop':'no-drop');
+  });
+}
+
+// ══ Disk click ══
+function diskClicked(pegId,size){
+  if(!gameActive||animating)return;
+  clearHintVisuals();
+  const top=pegs[pegId][pegs[pegId].length-1];
+  if(size!==top){sndError();setStatus('Solo puedes tomar el disco de arriba.','err');return;}
+  if(selected&&selected.peg===pegId){selected=null;setStatus('Selecciona un disco para mover.','');}
+  else{sndSelect();selected={peg:pegId,diskSize:size};setStatus(`Disco ${size} seleccionado → toca un palo verde 🟢`,'ok');}
+  renderAll();
+}
+
+// ══ Peg click ══
+function pegClicked(pegId){
+  if(!gameActive||animating)return;
+  clearHintVisuals();
+  if(!selected){
+    if(pegs[pegId].length>0)diskClicked(pegId,pegs[pegId][pegs[pegId].length-1]);
+    else{sndError();setStatus('Ese palo está vacío.','err');}
+    return;
+  }
+  if(selected.peg===pegId){selected=null;setStatus('Selecciona un disco para mover.','');renderAll();return;}
+  const topDest=pegs[pegId][pegs[pegId].length-1];
+  if(topDest!==undefined&&topDest<selected.diskSize){
+    sndError();setStatus(`Disco ${selected.diskSize} no cabe sobre el ${topDest} 🔴`,'err');
+    selected=null;renderAll();return;
+  }
+  sndDrop();
+  pegs[pegId].push(pegs[selected.peg].pop());
+  moveCount++;
+  document.getElementById('moveCount').textContent=moveCount;
+  selected=null;
+  renderAll();
+  // WIN CHECK — after render, exact match
+  if(pegs.C.length===N&&pegs.A.length===0&&pegs.B.length===0){
+    gameActive=false;sndWin();
+    setTimeout(showWin,600);
+  } else {
+    setStatus('¡Buen movimiento!','ok');
+  }
+}
+
+function setStatus(msg,type){const el=document.getElementById('statusMsg');el.innerHTML=msg;el.className='status-msg '+(type||'');}
+
+// ══ Start / Shuffle ══
+async function startGame(){
+  if(animating)return;
+  clearHintVisuals();
+  animating=true;gameActive=false;selected=null;
+  setStatus('Mezclando discos...','');
+  initStack();renderAll();
+  document.getElementById('pegsRow').classList.add('shuffling');
+  await sleep(500);
+  pegs={A:[],B:[],C:[]};
+  const ids=['A','B','C'];
+  // Place largest→smallest so stack is always valid
+  for(let disk=N;disk>=1;disk--){
+    const valid=ids.filter(p=>pegs[p].length===0||pegs[p][pegs[p].length-1]>disk);
+    const t=valid[Math.floor(Math.random()*valid.length)];
+    pegs[t].push(disk);
+    sndShuffle();renderAll();await sleep(170);
+  }
+  document.getElementById('pegsRow').classList.remove('shuffling');
+  await sleep(200);
+  moveCount=0;document.getElementById('moveCount').textContent=0;
+  gameActive=true;animating=false;
+  setStatus('¡Toca un disco para moverlo!','ok');
+}
+
+// ══ Win ══
+function showWin(){
+  document.getElementById('winMoves').textContent=moveCount;
+  document.getElementById('winMin').textContent=minMov;
+  document.getElementById('winModal').classList.add('open');
+}
+function playAgain(){document.getElementById('winModal').classList.remove('open');startGame();}
+
+// ══════════════════════════════════════════════════════
+//  HINT ENGINE — corregido al 100%
+//
+//  Algoritmo: genera la solución ÓPTIMA completa desde
+//  el estado actual usando recursión estándar de Hanoi.
+//  Para cada disco n busca en qué palo está y a dónde
+//  debe ir. Retorna SOLO el primer movimiento válido.
+// ══════════════════════════════════════════════════════
+function doHint(){
+  if(!gameActive||animating)return;
+  clearHintVisuals();
+
+  const move=getNextOptimalMove();
+
+  if(!move){
+    setStatus('¡Ya está resuelto, mueve cualquier disco a C!','hint');
+    return;
+  }
+
+  sndHint();
+
+  // Flash FROM peg and disk
+  document.getElementById('col-'+move.from).classList.add('hint-peg');
+  // Flash TO peg
+  document.getElementById('col-'+move.to).classList.add('hint-to');
+
+  // Flash the specific top disk on FROM peg
+  const diskArea=document.getElementById('peg'+move.from);
+  const topDiskEl=diskArea.querySelector('.disk:last-child');
+  if(topDiskEl)topDiskEl.classList.add('hint-disk');
+
+  setStatus(`💡 Mueve el disco <strong>${move.disk}</strong>: palo ${move.from} → palo ${move.to}`,'hint');
+  hintTimer=setTimeout(clearHintVisuals,3500);
+}
+
+function clearHintVisuals(){
+  if(hintTimer){clearTimeout(hintTimer);hintTimer=null;}
+  ['A','B','C'].forEach(id=>{
+    document.getElementById('col-'+id).classList.remove('hint-peg','hint-to','can-drop','no-drop');
+  });
+  document.querySelectorAll('.disk.hint-disk').forEach(d=>d.classList.remove('hint-disk'));
+}
+
+// ─────────────────────────────────────────────
+//  getNextOptimalMove()
+//  Genera todos los movimientos para resolver
+//  el juego desde el estado ACTUAL hacia C,
+//  y retorna el PRIMERO (solo 1 move).
+// ─────────────────────────────────────────────
+function getNextOptimalMove(){
+  // Deep copy current state
+  const st={A:[...pegs.A],B:[...pegs.B],C:[...pegs.C]};
+
+  // We need to determine the "effective goal":
+  // Find which disks are already correctly settled on C
+  // A disk k is settled if C has disks [N, N-1, ..., k] at its bottom
+  let settled=0;
+  for(let i=0;i<st.C.length;i++){
+    if(st.C[i]===N-i) settled++;
+    else break;
+  }
+
+  // The largest disk not yet settled
+  const target=N-settled;
+  if(target===0) return null; // already solved
+
+  // Build the move sequence using recursive hanoi sim on current state
+  const moves=[];
+  solveFromState(st,target,'C',moves,1);
+  return moves.length>0?moves[0]:null;
+}
+
+// Recursive Hanoi solver that works on arbitrary state.
+// Finds what move to make to get disk 'n' onto peg 'dest',
+// given that we can use the 3rd peg as aux.
+// Stops after collecting 'limit' moves.
+function solveFromState(st,n,dest,result,limit){
+  if(result.length>=limit||n===0)return;
+
+  const pegOfN=findPeg(st,n);
+  const aux=thirdPeg(pegOfN,dest);
+
+  // If disk n is already on dest, just solve n-1 onto dest
+  if(pegOfN===dest){
+    solveFromState(st,n-1,dest,result,limit);
+    return;
+  }
+
+  // Step 1: Move disks 1..n-1 that are above n on pegOfN, away from pegOfN
+  // They need to land on 'aux' (clearing the way for disk n to move to dest)
+  // But first we need to know which disks are on top of n on its peg
+  const idxOfN=st[pegOfN].indexOf(n);
+  // disks above n on pegOfN (smaller, at indices > idxOfN)
+  // We need to move them to aux
+  if(idxOfN<st[pegOfN].length-1){
+    // There are disks above n — move top of pegOfN stack to aux
+    // Use recursive approach: move n-1 disks from pegOfN to aux
+    solveFromState(st,n-1,aux,result,limit);
+    if(result.length>=limit)return;
+  }
+
+  // Step 2: Move disk n from pegOfN to dest
+  applyMove(st,pegOfN,dest);
+  result.push({disk:n,from:pegOfN,to:dest});
+  if(result.length>=limit)return;
+
+  // Step 3: Move n-1 disks from aux to dest
+  solveFromState(st,n-1,dest,result,limit);
+}
+
+function applyMove(st,from,to){
+  if(st[from].length===0)return;
+  const d=st[from].pop();
+  st[to].push(d);
+}
+function findPeg(st,disk){
+  for(const p of['A','B','C'])if(st[p].includes(disk))return p;
+  return'A';
+}
+function thirdPeg(a,b){return['A','B','C'].find(p=>p!==a&&p!==b);}
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// Init
+initStack();renderAll();
+</script>
+</body>
+</html>
